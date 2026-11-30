@@ -24,6 +24,10 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -44,7 +48,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           {
-            echo "sdk.dir=$ANDROID_HOME"
+            echo "sdk.dir=${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
             echo "GEMINI_API_KEY=${GEMINI_API_KEY:-}"
             echo "GROQ_API_KEY=${GROQ_API_KEY:-}"
             echo "ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY:-}"
