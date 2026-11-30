@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ultron_black">#05070B</color>
+    <color name="ultron_dark_surface">#0D1117</color>
+    <color name="ultron_red_primary">#FF2A42</color>
+    <color name="ultron_red_glow">#66FF2A42</color>
+    <color name="ultron_cyan_accent">#00F0FF</color>
+    <color name="ultron_text_primary">#EDEDED</color>
+    <color name="ultron_text_secondary">#8B949E</color>
+</resources>

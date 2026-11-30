@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Ultron</string>
+    <string name="wake_word">Ultron</string>
+    <string name="wake_word_bn">আলট্রন</string>
+    <string name="service_notification_title">Ultron Assistant Active</string>
+    <string name="service_notification_text">Listening for \'Ultron\' in English and Bengali…</string>
+</resources>
