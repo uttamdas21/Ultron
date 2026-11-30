@@ -35,7 +35,8 @@ class GeminiClient(
         prompt: String,
         history: List<Message>,
         systemInstruction: String,
-        apiKey: String
+        apiKey: String,
+        modelName: String
     ): Result<LLMResponse> = withContext(Dispatchers.IO) {
         try {
             if (apiKey.isBlank()) {
@@ -44,7 +45,8 @@ class GeminiClient(
                 )
             }
 
-            val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey"
+            val activeModel = modelName.trim().ifBlank { "gemini-2.5-flash" }
+            val url = "https://generativelanguage.googleapis.com/v1beta/models/$activeModel:generateContent?key=$apiKey"
 
             // Build request payload
             val contentsList = buildJsonArray {

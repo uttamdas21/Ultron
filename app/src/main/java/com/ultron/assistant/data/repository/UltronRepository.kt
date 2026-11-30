@@ -152,6 +152,11 @@ class UltronRepository(
                 LLMProvider.GROQ -> preferences.groqApiKey.first()
             }
 
+            val modelName = when (provider) {
+                LLMProvider.GEMINI -> preferences.geminiModelName.first()
+                LLMProvider.GROQ -> preferences.groqModelName.first()
+            }
+
             val client = when (provider) {
                 LLMProvider.GEMINI -> geminiClient
                 LLMProvider.GROQ -> groqClient
@@ -161,7 +166,8 @@ class UltronRepository(
                 prompt = trimmed,
                 history = _uiState.value.messages,
                 systemInstruction = commandParser.systemInstruction,
-                apiKey = apiKey
+                apiKey = apiKey,
+                modelName = modelName
             )
 
             result.fold(

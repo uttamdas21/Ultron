@@ -33,7 +33,8 @@ class GroqClient(
         prompt: String,
         history: List<Message>,
         systemInstruction: String,
-        apiKey: String
+        apiKey: String,
+        modelName: String
     ): Result<LLMResponse> = withContext(Dispatchers.IO) {
         try {
             if (apiKey.isBlank()) {
@@ -43,6 +44,7 @@ class GroqClient(
             }
 
             val url = "https://api.groq.com/openai/v1/chat/completions"
+            val activeModel = modelName.trim().ifBlank { "llama-3.1-8b-instant" }
 
             val messagesArray = buildJsonArray {
                 // System instruction
@@ -68,7 +70,7 @@ class GroqClient(
             }
 
             val requestJson = buildJsonObject {
-                put("model", "llama-3.3-70b-versatile")
+                put("model", activeModel)
                 put("messages", messagesArray)
                 put("temperature", 0.6)
                 put("max_tokens", 800)

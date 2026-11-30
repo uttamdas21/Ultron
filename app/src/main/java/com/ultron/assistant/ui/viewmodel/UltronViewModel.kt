@@ -8,6 +8,7 @@ import com.ultron.assistant.data.model.AssistantStatus
 import com.ultron.assistant.data.model.LLMProvider
 import com.ultron.assistant.data.model.TTSEngine
 import com.ultron.assistant.data.model.UltronUiState
+import com.ultron.assistant.data.repository.PreferencesRepository
 import com.ultron.assistant.data.repository.UltronRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -44,6 +45,12 @@ class UltronViewModel(
 
     val elevenLabsApiKey = repository.preferences.elevenLabsApiKey
         .stateIn(viewModelScope, SharingStarted.Eagerly, "")
+
+    val geminiModelName = repository.preferences.geminiModelName
+        .stateIn(viewModelScope, SharingStarted.Eagerly, PreferencesRepository.DEFAULT_GEMINI_MODEL)
+
+    val groqModelName = repository.preferences.groqModelName
+        .stateIn(viewModelScope, SharingStarted.Eagerly, PreferencesRepository.DEFAULT_GROQ_MODEL)
 
     val activeTtsEngine = repository.preferences.activeTTSEngine
         .stateIn(viewModelScope, SharingStarted.Eagerly, TTSEngine.ANDROID_NATIVE)
@@ -94,6 +101,13 @@ class UltronViewModel(
             repository.preferences.saveGeminiApiKey(gemini)
             repository.preferences.saveGroqApiKey(groq)
             repository.preferences.saveElevenLabsApiKey(elevenLabs)
+        }
+    }
+
+    fun saveModelNames(geminiModel: String, groqModel: String) {
+        viewModelScope.launch {
+            repository.preferences.saveGeminiModelName(geminiModel)
+            repository.preferences.saveGroqModelName(groqModel)
         }
     }
 

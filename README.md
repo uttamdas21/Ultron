@@ -13,8 +13,8 @@
    - Spots wake phrases: `"Ultron"`, `"Hey Ultron"`, `"আলট্রন"`, `"এই আলট্রন"`.
 
 2. **Modular AI Brain & API Integration:**
-   - **Google Gemini API** (`gemini-1.5-flash`) integration.
-   - **Groq API** (`llama-3.3-70b-versatile`) high-speed inference integration.
+   - **Google Gemini API** (`gemini-2.5-flash`, configurable in Settings) integration.
+   - **Groq API** (`llama-3.1-8b-instant`, configurable in Settings) high-speed inference integration.
    - API keys loaded securely from `local.properties` via `BuildConfig` with optional runtime overrides saved in Jetpack DataStore.
 
 3. **Vocal Output (TTS Engine):**
@@ -36,7 +36,7 @@
    - Background **Foreground Service** (`UltronVoiceService`) with notification channel controls.
 
 6. **CI/CD Ready:**
-   - Comprehensive **GitHub Actions** workflow (`.github/workflows/build.yml`) for linting, testing, and assembling debug APKs.
+   - Comprehensive **GitHub Actions** workflow (`.github/workflows/android.yml`) for linting, testing, and assembling debug APKs.
 
 ---
 
@@ -45,7 +45,7 @@
 ```
 Ultron/
 ├── .github/workflows/
-│   └── build.yml                     # GitHub Actions CI/CD workflow
+│   └── android.yml                   # GitHub Actions CI/CD workflow
 ├── gradle/
 │   ├── libs.versions.toml             # Version Catalog (Gradle 8+, Compose, OkHttp)
 │   └── wrapper/gradle-wrapper.properties
@@ -64,18 +64,18 @@ Ultron/
 │       │   │   │   └── UltronState.kt   # UI state, languages, and statuses
 │       │   │   ├── remote/
 │       │   │   │   ├── LLMClient.kt     # Common interface for AI providers
-│       │   │   │   ├── GeminiClient.kt  # Google Gemini 1.5 Flash client
-│       │   │   │   ├── GroqClient.kt    # Groq Llama 3 API client
+│       │   │   │   ├── GeminiClient.kt  # Google Gemini 2.5 Flash client
+│       │   │   │   ├── GroqClient.kt    # Groq Llama 3.1 API client
 │       │   │   │   └── ElevenLabsClient.kt # ElevenLabs custom voice TTS
 │       │   │   └── repository/
-│       │   │       ├── PreferencesRepository.kt # DataStore settings & keys
+│       │   │       ├── PreferencesRepository.kt # DataStore settings, models & keys
 │       │   │       └── UltronRepository.kt      # Assistant coordinator
 │       │   ├── domain/
 │       │   │   ├── audio/
 │       │   │   │   ├── SpeechRecognitionManager.kt # Multilingual STT & RMS pulse
 │       │   │   │   └── TextToSpeechManager.kt      # Android & ElevenLabs TTS
 │       │   │   ├── action/
-│       │   │   │   └── DeviceActionEngine.kt       # Device intent dispatcher
+│       │   │   │   └── DeviceActionHandler.kt      # Device intent dispatcher
 │       │   │   └── parser/
 │       │   │       └── CommandParser.kt            # Fast regex & LLM action JSON parser
 │       │   ├── service/

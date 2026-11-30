@@ -54,10 +54,13 @@ fun SettingsDialog(
     initialGeminiKey: String,
     initialGroqKey: String,
     initialElevenLabsKey: String,
+    initialGeminiModel: String,
+    initialGroqModel: String,
     currentProvider: LLMProvider,
     currentTtsEngine: TTSEngine,
     isContinuous: Boolean,
     onSaveKeys: (gemini: String, groq: String, elevenLabs: String) -> Unit,
+    onSaveModels: (geminiModel: String, groqModel: String) -> Unit,
     onProviderChange: (LLMProvider) -> Unit,
     onTtsEngineChange: (TTSEngine) -> Unit,
     onContinuousToggle: (Boolean) -> Unit,
@@ -66,6 +69,8 @@ fun SettingsDialog(
     var geminiKey by remember { mutableStateOf(initialGeminiKey) }
     var groqKey by remember { mutableStateOf(initialGroqKey) }
     var elevenLabsKey by remember { mutableStateOf(initialElevenLabsKey) }
+    var geminiModel by remember { mutableStateOf(initialGeminiModel) }
+    var groqModel by remember { mutableStateOf(initialGroqModel) }
 
     Dialog(onDismissRequest = onDismiss) {
         Column(
@@ -148,6 +153,32 @@ fun SettingsDialog(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Model Names Section
+            Text(
+                text = "MODEL CONFIGURATION",
+                color = TextSecondary,
+                fontSize = 12.sp,
+                fontFamily = FontFamily.Monospace
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            SciFiKeyTextField(
+                label = "Gemini Model Name",
+                value = geminiModel,
+                onValueChange = { geminiModel = it }
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            SciFiKeyTextField(
+                label = "Groq Model Name",
+                value = groqModel,
+                onValueChange = { groqModel = it }
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
             // API Keys Section
             Text(
                 text = "API KEYS (OVERRIDE)",
@@ -226,6 +257,7 @@ fun SettingsDialog(
                 Button(
                     onClick = {
                         onSaveKeys(geminiKey, groqKey, elevenLabsKey)
+                        onSaveModels(geminiModel, groqModel)
                         onDismiss()
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = UltronRedPrimary)

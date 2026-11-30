@@ -13,6 +13,7 @@ interface LLMClient {
         prompt: String,
         history: List<Message>,
         systemInstruction: String,
-        apiKey: String
+        apiKey: String,
+        modelName: String = ""
     ): Result<LLMResponse>
 }

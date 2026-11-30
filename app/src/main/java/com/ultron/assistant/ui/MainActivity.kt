@@ -106,6 +106,8 @@ fun UltronMainScreen(
     val geminiKey by viewModel.geminiApiKey.collectAsState()
     val groqKey by viewModel.groqApiKey.collectAsState()
     val elevenLabsKey by viewModel.elevenLabsApiKey.collectAsState()
+    val geminiModel by viewModel.geminiModelName.collectAsState()
+    val groqModel by viewModel.groqModelName.collectAsState()
     val currentTtsEngine by viewModel.activeTtsEngine.collectAsState()
 
     var showSettingsDialog by remember { mutableStateOf(false) }
@@ -274,11 +276,16 @@ fun UltronMainScreen(
             initialGeminiKey = geminiKey,
             initialGroqKey = groqKey,
             initialElevenLabsKey = elevenLabsKey,
+            initialGeminiModel = geminiModel,
+            initialGroqModel = groqModel,
             currentProvider = uiState.activeProvider,
             currentTtsEngine = currentTtsEngine,
             isContinuous = uiState.isContinuousListening,
             onSaveKeys = { gemini, groq, elevenLabs ->
                 viewModel.saveApiKeys(gemini, groq, elevenLabs)
+            },
+            onSaveModels = { geminiMod, groqMod ->
+                viewModel.saveModelNames(geminiMod, groqMod)
             },
             onProviderChange = { viewModel.setProvider(it) },
             onTtsEngineChange = { viewModel.setTtsEngine(it) },
